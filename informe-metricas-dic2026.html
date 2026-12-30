@@ -249,7 +249,7 @@ const sectionContent = {
       ${insight("▶️","YouTube se frena tras el pico del 18–22 de diciembre: 5.656 vistas en 28 días (antes 5.342). Tres Shorts ('No hagas esto si quieres conseguir trabajo', 'Dejar el hospital' y 'Sueldos') concentran el 64% de las vistas del mes.","info")}
       ${insight("🎙️","Spotify recupera algo: 147 escuchas en 30 días (133 en el informe del 22 dic), aunque sigue un 21% por debajo del periodo anterior. EP13 suma 27 escuchas, un 35% por debajo de lo normal.","warning")}
       ${insight("🔵","LinkedIn se estanca: 643 seguidores (uno más que en el informe del 22 dic) y 3.048 impresiones en 30 días (−66,2% frente a los 30 días anteriores).","warning")}
-      ${insight("🌐","Web (28 días): 214 usuarios, 280 sesiones y 18 eventos clave. En Google: 720 impresiones y 19 clics; 'medical affairs' es la búsqueda con más impresiones. Detalle en la pestaña Web.","info")}
+      ${insight("🌐","Web (28 días), ya sin bots: 104 usuarios, 172 sesiones y 14 eventos clave. Google Analytics marca 215 usuarios, pero 111 parecen tráfico automático. En Google: 720 impresiones y 19 clics; 'medical affairs' es la búsqueda con más impresiones. Detalle en la pestaña Web.","info")}
     </div>`,
 
   "Totales": `
@@ -622,29 +622,36 @@ const sectionContent = {
 
   "Web": `
     ${platformHeader("🌐","Web · masquepildoraspodcast.com","#0d1f4e","#e8eef8")}
-    <div style="margin-bottom:16px">${dataBadge("DATOS REALES — Google Analytics 30 nov–27 dic · Search Console 28 nov–25 dic 2026")}</div>
+    <div style="margin-bottom:16px">${dataBadge("DATOS REALES SIN BOTS — Google Analytics 30 nov–27 dic · Search Console 28 nov–25 dic 2026")}</div>
     <div class="stats-grid">
-      ${stat("214","Usuarios activos (28 días)",{big:true,sub:"Google Analytics"})}
-      ${stat("280","Sesiones (28 días)",{sub:"31,8% con interacción · 16 s de media"})}
-      ${stat("569","Páginas vistas (28 días)",{sub:"18 eventos clave"})}
+      ${stat("104","Usuarios activos sin bots (28 días)",{big:true,sub:"Analytics marca 215 con bots"})}
+      ${stat("172","Sesiones sin bots (28 días)",{sub:"46,5% con interacción · 282 con bots"})}
+      ${stat("286","Páginas vistas (28 días)",{sub:"14 eventos clave · sin bots ni páginas de prueba"})}
       ${stat("720","Impresiones en Google (28 días)",{sub:"19 clics · CTR 2,6% · posición 42,9"})}
     </div>
     <div class="card">
-      <div class="card-title">Canales de entrada (sesiones, 28 días)</div>
-      ${barRow("Directo",100,"168 (60%)","#0d1f4e")}
-      ${barRow("Sin asignar",24,"40 (14%)","#0d1f4e")}
-      ${barRow("Redes sociales",23,"39 (14%)","#0d1f4e")}
-      ${barRow("Búsqueda orgánica",16,"27 (10%)","#0d1f4e")}
-      ${barRow("Referencias",4,"7 (2,5%)","#0d1f4e")}
-      ${barRow("Asistentes de IA",1,"2 (0,7%)","#0d1f4e")}
+      <div class="card-title">Canales de entrada (sesiones sin bots, 28 días)</div>
+      ${barRow("Directo",100,"71 (41%)","#0d1f4e")}
+      ${barRow("Sin asignar",54,"38 (22%)","#0d1f4e")}
+      ${barRow("Redes sociales",39,"28 (16%)","#0d1f4e")}
+      ${barRow("Búsqueda orgánica",38,"27 (16%)","#0d1f4e")}
+      ${barRow("Referencias",10,"7 (4%)","#0d1f4e")}
+      ${barRow("Asistentes de IA",3,"2 (1%)","#0d1f4e")}
     </div>
     <div class="card">
-      <div class="card-title">Páginas más vistas (28 días)</div>
-      ${barRow("Portada",100,"177","#1a3a6b")}
-      ${barRow("Recursos (guía gratuita)",40,"71","#1a3a6b")}
-      ${barRow("Episodio · Fran Fillat (marketing digital)",24,"43","#1a3a6b")}
-      ${barRow("Gracias (descarga de la guía)",8,"15","#1a3a6b")}
-      ${barRow("Conócenos",6,"11","#1a3a6b")}
+      <div class="card-title">Páginas más vistas (sin bots, 28 días)</div>
+      ${barRow("Portada",100,"130","#1a3a6b")}
+      ${barRow("Recursos (guía gratuita)",46,"60","#1a3a6b")}
+      ${barRow("Episodio · Fran Fillat (marketing digital)",29,"38","#1a3a6b")}
+      ${barRow("Gracias (descarga de la guía)",12,"15","#1a3a6b")}
+      ${barRow("Conócenos",5,"7","#1a3a6b")}
+    </div>
+    <div class="card">
+      <div class="card-title">Tráfico que hemos quitado (28 días)</div>
+      ${barRow("Estados Unidos",100,"79 usuarios · 78 sesiones","#9ca3af")}
+      ${barRow("Alemania",34,"27 usuarios · 27 sesiones","#9ca3af")}
+      ${barRow("China",6,"5 usuarios · 5 sesiones","#9ca3af")}
+      <p style="font-size:11px;color:${C.muted};margin-top:8px;font-style:italic">Alemania y China: ninguna sesión con interacción. EE. UU.: 53 usuarios desde Boardman (centros de datos de Amazon) y otros desde localidades con centros de datos de Meta. Ningún evento clave. Alguna visita real de estos países puede quedar fuera. También se excluyen 174 vistas de nuestras páginas de prueba (12–13 dic) y sus 4 eventos clave.</p>
     </div>
     <div class="card">
       <div class="card-title">Búsquedas en Google con más impresiones (28 días)</div>
@@ -657,10 +664,11 @@ const sectionContent = {
       <p style="font-size:11px;color:${C.muted};margin-top:8px;font-style:italic">81 búsquedas con impresiones en el listado · Google no detalla qué búsquedas generaron los 19 clics</p>
     </div>
     ${insight("🔍","Suben las impresiones (720 frente a 631 en el informe del 22 dic), pero no los clics (19, antes 20): en búsquedas de rol seguimos lejos, con 'medical affairs' en posición 57,0 y 'medical affairs que hace' en 36,4. En la primera página aparecemos con nombres de invitados ('jaime aguirre' pos. 1,8, 'laura barreiro' pos. 2,7).")}
-    ${insight("📥","La página de Recursos (guía gratuita) sigue subiendo: 71 vistas, antes 49. De los 18 eventos clave del periodo, 14 ocurren en la página de gracias, tras pedir la guía.")}
-    ${insight("🏷️","Crece el tráfico 'Sin asignar' (40 sesiones, antes 19). En los últimos 7 días, 25 sesiones llegan con la fuente 'sp_auto_dm' sin medio definido: si añadís utm_medium=social a esos enlaces, Analytics las contará como redes sociales.","info")}
+    ${insight("🤖","Más de la mitad de los usuarios que marca Analytics (111 de 215) parecen bots, así que las cifras de este apartado no se pueden comparar con las de informes anteriores, que los incluían. Ningún evento clave viene de ese tráfico.","warning")}
+    ${insight("📥","La guía gratuita es lo que mejor funciona: Recursos es la segunda página más vista (60) y los 14 eventos clave reales del periodo ocurren en la página de gracias, tras pedirla.")}
+    ${insight("🏷️","El 22% de las sesiones sale como 'Sin asignar', en gran parte por los mensajes automáticos de Instagram ('sp_auto_dm'). Los enlaces se corrigieron el 29 de diciembre y esas visitas ya entran como redes sociales.","info")}
     ${insight("🔗","El 16 dic se vinculó Search Console con Analytics y se reenvió el sitemap (18 páginas descubiertas, antes 7).","info")}
-    ${insight("ℹ️","Las páginas de prueba del branding nuevo (12–13 dic) suman al menos 68 páginas vistas del periodo; ya están retiradas de la web.","info")}`,
+    `,
 
   "Benchmark": `
     <div class="section-header" style="background:linear-gradient(135deg,#0d1f4e,#2d1b6b)">
@@ -790,7 +798,7 @@ const sectionContent = {
     </div>`).join('')}
     <div style="background:#fffbea;border:1px solid #f6d860;border-radius:12px;padding:16px 20px;margin-top:8px">
       <p style="font-weight:700;color:#92600a;margin-bottom:8px;font-size:14px">📌 Nota metodológica</p>
-      <p style="color:#7a5010;font-size:13px;line-height:1.6">Datos obtenidos directamente de los paneles el 28 de diciembre de 2026: YouTube Studio (29 nov–26 dic y desde siempre), Spotify for Creators (últimos 30 días y en total; descubrimiento, 26 nov–25 dic), LinkedIn Admin Analytics (26 nov–25 dic), Instagram Insights (últimos 30 días), TikTok Studio (30 nov–27 dic y 365 días), Google Analytics (30 nov–27 dic) y Search Console (28 nov–25 dic). TikTok muestra el mismo reparto de fuentes de tráfico para cualquier periodo. Spotify cuenta una escucha a partir de 30 segundos desde el 11 de junio de 2026. Los benchmarks de podcasts son de Loupod/Podtrac 2025; los de competidores, estimaciones a partir de perfiles públicos.</p>
+      <p style="color:#7a5010;font-size:13px;line-height:1.6">Datos obtenidos directamente de los paneles el 28 de diciembre de 2026: YouTube Studio (29 nov–26 dic y desde siempre), Spotify for Creators (últimos 30 días y en total; descubrimiento, 26 nov–25 dic), LinkedIn Admin Analytics (26 nov–25 dic), Instagram Insights (últimos 30 días), TikTok Studio (30 nov–27 dic y 365 días), Google Analytics (30 nov–27 dic) y Search Console (28 nov–25 dic). Los datos de Analytics se recalcularon el 30 de diciembre sin el tráfico de Estados Unidos, Alemania y China, que se comporta como automático, ni las páginas de prueba. TikTok muestra el mismo reparto de fuentes de tráfico para cualquier periodo. Spotify cuenta una escucha a partir de 30 segundos desde el 11 de junio de 2026. Los benchmarks de podcasts son de Loupod/Podtrac 2025; los de competidores, estimaciones a partir de perfiles públicos.</p>
     </div>`
 };
 
